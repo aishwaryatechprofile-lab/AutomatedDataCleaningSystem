@@ -118,6 +118,15 @@ data_quality_score = round(
     max(0, 100 - missing_percentage - duplicate_percentage),
     2
 )
+# Assign data quality grade
+if data_quality_score >= 90:
+    data_quality_grade = "Excellent"
+elif data_quality_score >= 75:
+    data_quality_grade = "Good"
+elif data_quality_score >= 50:
+    data_quality_grade = "Average"
+else:
+    data_quality_grade = "Poor"
 # Prepare the profiling report
 
 report = {
@@ -125,6 +134,7 @@ report = {
     "total_columns": int(data.shape[1]),
     "total_missing_values": total_missing_values,
     "data_quality_score": data_quality_score,
+    "data_quality_grade": data_quality_grade,
     "column_names": data.columns.tolist(),
     "column_data_types": {
         column: str(data[column].dtype)

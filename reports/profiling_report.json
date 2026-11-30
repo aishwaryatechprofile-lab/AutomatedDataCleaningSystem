@@ -3,6 +3,7 @@
     "total_columns": 5,
     "total_missing_values": 2,
     "data_quality_score": 93.33,
+    "data_quality_grade": "Excellent",
     "column_names": [
         "student_id",
         "name",
