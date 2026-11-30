@@ -97,13 +97,34 @@ duplicate_count = int(
         subset=["name", "age", "course", "marks"]
     ).sum()
 )
+# Calculate data quality score
+total_cells = data.shape[0] * data.shape[1]
 
+total_missing_values = int(data.isnull().sum().sum())
+
+missing_percentage = (
+    (total_missing_values / total_cells) * 100
+    if total_cells > 0 else 0
+)
+
+total_duplicate_rows = int(data.duplicated().sum())
+
+duplicate_percentage = (
+    (total_duplicate_rows / len(data)) * 100
+    if len(data) > 0 else 0
+)
+
+data_quality_score = round(
+    max(0, 100 - missing_percentage - duplicate_percentage),
+    2
+)
 # Prepare the profiling report
 
 report = {
     "total_rows": int(data.shape[0]),
     "total_columns": int(data.shape[1]),
-    "total_missing_values": int(data.isnull().sum().sum()),
+    "total_missing_values": total_missing_values,
+    "data_quality_score": data_quality_score,
     "column_names": data.columns.tolist(),
     "column_data_types": {
         column: str(data[column].dtype)
