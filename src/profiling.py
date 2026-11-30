@@ -103,6 +103,7 @@ duplicate_count = int(
 report = {
     "total_rows": int(data.shape[0]),
     "total_columns": int(data.shape[1]),
+    "total_missing_values": int(data.isnull().sum().sum()),
     "column_names": data.columns.tolist(),
     "column_data_types": {
         column: str(data[column].dtype)
