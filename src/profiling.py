@@ -127,6 +127,10 @@ elif data_quality_score >= 50:
     data_quality_grade = "Average"
 else:
     data_quality_grade = "Poor"
+    # Create data quality summary
+data_quality_summary = (
+    f"{data_quality_grade} quality - {data_quality_score}/100"
+)
 # Prepare the profiling report
 
 report = {
@@ -135,6 +139,7 @@ report = {
     "total_missing_values": total_missing_values,
     "data_quality_score": data_quality_score,
     "data_quality_grade": data_quality_grade,
+    "data_quality_summary": data_quality_summary,
     "column_names": data.columns.tolist(),
     "column_data_types": {
         column: str(data[column].dtype)

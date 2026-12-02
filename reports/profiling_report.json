@@ -4,6 +4,7 @@
     "total_missing_values": 2,
     "data_quality_score": 93.33,
     "data_quality_grade": "Excellent",
+    "data_quality_summary": "Excellent quality - 93.33/100",
     "column_names": [
         "student_id",
         "name",
