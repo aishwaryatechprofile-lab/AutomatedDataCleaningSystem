@@ -131,6 +131,8 @@ else:
 data_quality_summary = (
     f"{data_quality_grade} quality - {data_quality_score}/100"
 )
+# Store quality grades for each column
+column_quality_grade = {}
 # Calculate completeness score for each column
 column_completeness_score = {}
 
@@ -143,6 +145,17 @@ for column in data.columns:
     )
 
     column_completeness_score[column] = completeness_score
+    # Assign a quality grade
+    if completeness_score >= 90:
+        grade = "Excellent"
+    elif completeness_score >= 75:
+        grade = "Good"
+    elif completeness_score >= 50:
+        grade = "Average"
+    else:
+        grade = "Poor"
+
+    column_quality_grade[column] = grade
 # Prepare the profiling report
 
 report = {
@@ -153,6 +166,7 @@ report = {
     "data_quality_grade": data_quality_grade,
     "data_quality_summary": data_quality_summary,
     "column_completeness_score": column_completeness_score,
+    "column_quality_grade": column_quality_grade,
     "column_names": data.columns.tolist(),
     "column_data_types": {
         column: str(data[column].dtype)

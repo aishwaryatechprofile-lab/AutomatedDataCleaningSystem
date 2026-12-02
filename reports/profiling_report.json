@@ -12,6 +12,13 @@
         "course": 100.0,
         "marks": 83.33
     },
+    "column_quality_grade": {
+        "student_id": "Excellent",
+        "name": "Excellent",
+        "age": "Good",
+        "course": "Excellent",
+        "marks": "Good"
+    },
     "column_names": [
         "student_id",
         "name",
