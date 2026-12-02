@@ -5,6 +5,13 @@
     "data_quality_score": 93.33,
     "data_quality_grade": "Excellent",
     "data_quality_summary": "Excellent quality - 93.33/100",
+    "column_completeness_score": {
+        "student_id": 100.0,
+        "name": 100.0,
+        "age": 83.33,
+        "course": 100.0,
+        "marks": 83.33
+    },
     "column_names": [
         "student_id",
         "name",

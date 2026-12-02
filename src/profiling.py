@@ -131,6 +131,18 @@ else:
 data_quality_summary = (
     f"{data_quality_grade} quality - {data_quality_score}/100"
 )
+# Calculate completeness score for each column
+column_completeness_score = {}
+
+for column in data.columns:
+    missing_count = data[column].isnull().sum()
+
+    completeness_score = round(
+        ((len(data) - missing_count) / len(data)) * 100,
+        2
+    )
+
+    column_completeness_score[column] = completeness_score
 # Prepare the profiling report
 
 report = {
@@ -140,6 +152,7 @@ report = {
     "data_quality_score": data_quality_score,
     "data_quality_grade": data_quality_grade,
     "data_quality_summary": data_quality_summary,
+    "column_completeness_score": column_completeness_score,
     "column_names": data.columns.tolist(),
     "column_data_types": {
         column: str(data[column].dtype)
