@@ -109,6 +109,13 @@
         "course": 0.0,
         "marks": 16.67
     },
+    "column_duplicate_counts": {
+        "student_id": 0,
+        "name": 1,
+        "age": 2,
+        "course": 4,
+        "marks": 1
+    },
     "missing_value_percentage": {
         "student_id": 0.0,
         "name": 0.0,
