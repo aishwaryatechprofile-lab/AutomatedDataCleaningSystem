@@ -94,6 +94,7 @@
         "twenty"
     ],
     "invalid_age_count": 1,
+    "invalid_age_percentage": 16.67,
     "missing_values": {
         "student_id": 0,
         "name": 0,

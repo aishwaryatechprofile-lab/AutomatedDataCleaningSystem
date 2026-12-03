@@ -83,6 +83,10 @@ invalid_age_values = data.loc[
 
 # Count invalid age values
 invalid_age_count = len(invalid_age_values)
+# Calculate invalid age percentage
+invalid_age_percentage = round(
+    (invalid_age_count / len(data)) * 100, 2
+)
 
 print("\nInvalid age values:")
 print(invalid_age_values)
@@ -213,6 +217,7 @@ report = {
     },
     "invalid_age_values": invalid_age_values,
     "invalid_age_count": invalid_age_count,
+    "invalid_age_percentage": invalid_age_percentage,
     "missing_values": {
         key: int(value)
         for key, value in missing_values.items()
