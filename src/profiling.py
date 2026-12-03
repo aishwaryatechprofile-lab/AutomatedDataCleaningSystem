@@ -94,6 +94,11 @@ import json
 
 # Count missing values in each column
 missing_values = data.isnull().sum().to_dict()
+# Calculate missing value percentage for each column
+column_missing_percentage = {
+    column: round((count / len(data)) * 100, 2)
+    for column, count in missing_values.items()
+}
 
 # Count potential duplicate records
 duplicate_count = int(
@@ -222,6 +227,7 @@ report = {
         key: int(value)
         for key, value in missing_values.items()
     },
+    "column_missing_percentage": column_missing_percentage,
     "missing_value_percentage": {
         column: round(
             (data[column].isnull().sum() / len(data)) * 100, 2
