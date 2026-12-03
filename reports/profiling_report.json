@@ -93,6 +93,7 @@
     "invalid_age_values": [
         "twenty"
     ],
+    "invalid_age_count": 1,
     "missing_values": {
         "student_id": 0,
         "name": 0,

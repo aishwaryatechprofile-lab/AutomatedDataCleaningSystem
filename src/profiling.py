@@ -72,19 +72,19 @@ print(data.duplicated())
 # Check duplicate records while ignoring student_id
 print("\nDuplicate student details:")
 print(data.duplicated(subset=["name", "age", "course", "marks"]).sum())
-
 # Check which age values are not numeric
 age_numbers = pd.to_numeric(data["age"], errors="coerce")
 
-print("\nInvalid age values:")
-print(data.loc[age_numbers.isna() & data["age"].notna(), "age"])
 # Find invalid age values
 invalid_age_values = data.loc[
     age_numbers.isna() & data["age"].notna(),
     "age"
 ].tolist()
 
-print("\nInvalid age values for report:")
+# Count invalid age values
+invalid_age_count = len(invalid_age_values)
+
+print("\nInvalid age values:")
 print(invalid_age_values)
 import json
 
@@ -212,6 +212,7 @@ report = {
         for column in data.columns
     },
     "invalid_age_values": invalid_age_values,
+    "invalid_age_count": invalid_age_count,
     "missing_values": {
         key: int(value)
         for key, value in missing_values.items()
