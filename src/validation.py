@@ -39,14 +39,26 @@ invalid_ages = data[
 
 print("\nInvalid Ages:")
 print(invalid_ages)
-
+# Prepare age range validation details
+age_range_validation = {
+    "minimum_allowed": min_age,
+    "maximum_allowed": max_age,
+    "invalid_records": int(len(invalid_ages)),
+    "status": "PASSED" if invalid_ages.empty else "FAILED"
+}
 # Check whether marks are within the configured range
 invalid_marks = data[
     (data["marks"] < min_marks) | (data["marks"] > max_marks)
 ]
 print("\nInvalid Marks:")
 print(invalid_marks)
-
+# Prepare marks range validation details
+marks_range_validation = {
+    "minimum_allowed": min_marks,
+    "maximum_allowed": max_marks,
+    "invalid_records": int(len(invalid_marks)),
+    "status": "PASSED" if invalid_marks.empty else "FAILED"
+}
 # Check for duplicate student records
 duplicate_records = data.duplicated(
     subset=["name", "age", "course", "marks"]
@@ -62,6 +74,8 @@ print(int(duplicate_records.sum()))
 validation_report = {
     "total_rows": int(len(data)),
     "total_columns": int(len(data.columns)),
+    "age_range_validation": age_range_validation,
+    "marks_range_validation": marks_range_validation,
     "missing_values": int(data.isnull().sum().sum()),
     "invalid_age_records": int(len(invalid_ages)),
     "invalid_marks_records": int(len(invalid_marks)),

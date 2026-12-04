@@ -1,6 +1,18 @@
 {
     "total_rows": 6,
     "total_columns": 5,
+    "age_range_validation": {
+        "minimum_allowed": 0,
+        "maximum_allowed": 120,
+        "invalid_records": 0,
+        "status": "PASSED"
+    },
+    "marks_range_validation": {
+        "minimum_allowed": 0,
+        "maximum_allowed": 100,
+        "invalid_records": 0,
+        "status": "PASSED"
+    },
     "missing_values": 0,
     "invalid_age_records": 0,
     "invalid_marks_records": 0,
