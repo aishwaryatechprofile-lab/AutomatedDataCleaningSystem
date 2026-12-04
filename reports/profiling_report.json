@@ -33,6 +33,33 @@
         "course": "str",
         "marks": "float64"
     },
+    "data_type_validation": {
+        "student_id": {
+            "expected": "integer",
+            "actual": "int64",
+            "is_valid": true
+        },
+        "name": {
+            "expected": "text",
+            "actual": "str",
+            "is_valid": true
+        },
+        "age": {
+            "expected": "numeric",
+            "actual": "str",
+            "is_valid": false
+        },
+        "course": {
+            "expected": "text",
+            "actual": "str",
+            "is_valid": true
+        },
+        "marks": {
+            "expected": "numeric",
+            "actual": "float64",
+            "is_valid": true
+        }
+    },
     "unique_values": {
         "student_id": 6,
         "name": 5,

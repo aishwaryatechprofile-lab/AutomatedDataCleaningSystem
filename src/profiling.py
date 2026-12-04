@@ -43,6 +43,38 @@ if missing_columns:
     print("Error: Required columns are missing.")
     print("Missing columns:", missing_columns)
     raise SystemExit(1)
+# Define expected data types for each column
+expected_data_types = {
+    "student_id": "integer",
+    "name": "text",
+    "age": "numeric",
+    "course": "text",
+    "marks": "numeric"
+}
+# Check actual data types against expected data types
+data_type_validation = {}
+
+for column, expected_type in expected_data_types.items():
+    actual_type = data[column].dtype
+    # Check whether the actual type matches the expected type
+    if expected_type == "integer":
+        is_valid = pd.api.types.is_integer_dtype(data[column])
+
+    elif expected_type == "numeric":
+        is_valid = pd.api.types.is_numeric_dtype(data[column])
+
+    elif expected_type == "text":
+        is_valid = pd.api.types.is_string_dtype(data[column])
+
+    else:
+        is_valid = False
+
+
+    data_type_validation[column] = {
+        "expected": expected_type,
+        "actual": str(actual_type),
+        "is_valid": bool(is_valid)
+    }
 # Display the data
 print("Sample Data:")
 print(data)
@@ -186,7 +218,7 @@ report = {
         column: str(data[column].dtype)
         for column in data.columns
     },
-
+    "data_type_validation": data_type_validation,
     "unique_values": {
         column: int(data[column].nunique())
         for column in data.columns
