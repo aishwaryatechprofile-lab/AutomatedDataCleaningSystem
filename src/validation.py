@@ -16,11 +16,18 @@ min_age = rules["min_age"]
 max_age = rules["max_age"]
 min_marks = rules["min_marks"]
 max_marks = rules["max_marks"]
+allowed_courses = rules["allowed_courses"]
 # Find the cleaned CSV file
 file_path = project_folder / "data" / "cleaned_data.csv"
 
 # Read the cleaned data
 data = pd.read_csv(file_path)
+# Find course values that are not in the allowed list
+invalid_courses = data[
+    ~data["course"].isin(allowed_courses)
+]
+
+
 
 # Display the cleaned data
 print("Cleaned Data:")
@@ -59,6 +66,14 @@ marks_range_validation = {
     "invalid_records": int(len(invalid_marks)),
     "status": "PASSED" if invalid_marks.empty else "FAILED"
 }
+# Prepare course validation details
+course_validation = {
+    "allowed_values": allowed_courses,
+    "invalid_records": int(len(invalid_courses)),
+    "invalid_values": invalid_courses["course"].unique().tolist(),
+    "status": "PASSED" if invalid_courses.empty else "FAILED"
+}
+
 # Check for duplicate student records
 duplicate_records = data.duplicated(
     subset=["name", "age", "course", "marks"]
@@ -76,11 +91,25 @@ validation_report = {
     "total_columns": int(len(data.columns)),
     "age_range_validation": age_range_validation,
     "marks_range_validation": marks_range_validation,
+    "course_validation": course_validation,
     "missing_values": int(data.isnull().sum().sum()),
     "invalid_age_records": int(len(invalid_ages)),
     "invalid_marks_records": int(len(invalid_marks)),
     "duplicate_records": int(duplicate_records.sum()),
-    "validation_status": "PASSED WITH WARNINGS" if len(invalid_ages) == 0 and len(invalid_marks) == 0 and data.isnull().sum().sum() == 0 and duplicate_records.sum() > 0 else "PASSED" if len(invalid_ages) == 0 and len(invalid_marks) == 0 and data.isnull().sum().sum() == 0 else "FAILED"
+    "validation_status": (
+        "PASSED WITH WARNINGS"
+        if invalid_ages.empty
+           and invalid_marks.empty
+           and invalid_courses.empty
+           and data.isnull().sum().sum() == 0
+           and duplicate_records.sum() > 0
+        else "PASSED"
+        if invalid_ages.empty
+           and invalid_marks.empty
+           and invalid_courses.empty
+           and data.isnull().sum().sum() == 0
+        else "FAILED"
+    )
 }
 
 # Create the reports folder

@@ -13,6 +13,15 @@
         "invalid_records": 0,
         "status": "PASSED"
     },
+    "course_validation": {
+        "allowed_values": [
+            "Python",
+            "AI"
+        ],
+        "invalid_records": 0,
+        "invalid_values": [],
+        "status": "PASSED"
+    },
     "missing_values": 0,
     "invalid_age_records": 0,
     "invalid_marks_records": 0,
