@@ -1,7 +1,7 @@
-student_id,name,age,course,marks,admission_date,email
-101,Asha,21.0,Python,85.0,2026-01-15,asha@gmail.com
-102,Ravi,22.0,AI,90.0,2026-02-20,ravi123@gmail.com
-103,Meena,21.0,Python,78.0,2026-03-10,meena@yahoo.com
-104,Arun,21.0,AI,85.0,2026-04-05,arun@gmail.com
-105,Asha,21.0,Python,85.0,15/05/2026,ashagmail.com
-106,Kiran,21.0,AI,72.0,invalid-date,invalid-email
+student_id,name,age,course,marks,admission_date,email,phone
+101,Asha,21.0,Python,85.0,2026-01-15,asha@gmail.com,9876543210
+102,Ravi,22.0,AI,90.0,2026-02-20,ravi123@gmail.com,8765432109
+103,Meena,21.0,Python,78.0,2026-03-10,meena@yahoo.com,7654321098
+104,Arun,21.0,AI,85.0,2026-04-05,arun@gmail.com,9123456780
+105,Asha,21.0,Python,85.0,15/05/2026,ashagmail.com,98765
+106,Kiran,21.0,AI,72.0,invalid-date,invalid-email,abc1234567

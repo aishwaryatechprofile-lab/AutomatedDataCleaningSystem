@@ -1,6 +1,6 @@
 {
     "total_rows": 6,
-    "total_columns": 7,
+    "total_columns": 8,
     "age_range_validation": {
         "minimum_allowed": 0,
         "maximum_allowed": 120,
@@ -36,6 +36,15 @@
         "invalid_values": [
             "ashagmail.com",
             "invalid-email"
+        ],
+        "status": "FAILED"
+    },
+    "phone_validation": {
+        "expected_format": "10 digits",
+        "invalid_records": 2,
+        "invalid_values": [
+            "98765",
+            "abc1234567"
         ],
         "status": "FAILED"
     },

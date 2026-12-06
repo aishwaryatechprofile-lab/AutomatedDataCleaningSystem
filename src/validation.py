@@ -20,6 +20,7 @@ allowed_courses = rules["allowed_courses"]
 date_column = rules["date_column"]
 date_format = rules["date_format"]
 email_column = rules["email_column"]
+phone_column = rules["phone_column"]
 # Find the cleaned CSV file
 file_path = project_folder / "data" / "cleaned_data.csv"
 
@@ -40,6 +41,13 @@ invalid_dates = data[
 invalid_emails = data[
     ~data[email_column].str.match(
         r"^[\w\.-]+@[\w\.-]+\.\w+$",
+        na=False
+    )
+]
+# Find invalid phone numbers
+invalid_phones = data[
+    ~data[phone_column].astype(str).str.match(
+        r"^\d{10}$",
         na=False
     )
 ]
@@ -107,6 +115,13 @@ email_validation = {
     "invalid_values": invalid_emails[email_column].tolist(),
     "status": "PASSED" if invalid_emails.empty else "FAILED"
 }
+# Prepare phone validation details
+phone_validation = {
+    "expected_format": "10 digits",
+    "invalid_records": int(len(invalid_phones)),
+    "invalid_values": invalid_phones[phone_column].tolist(),
+    "status": "PASSED" if invalid_phones.empty else "FAILED"
+}
 # Check for duplicate student records
 duplicate_records = data.duplicated(
     subset=["name", "age", "course", "marks"]
@@ -127,6 +142,7 @@ validation_report = {
     "course_validation": course_validation,
     "date_validation": date_validation,
     "email_validation": email_validation,
+    "phone_validation": phone_validation,
     "missing_values": int(data.isnull().sum().sum()),
     "invalid_age_records": int(len(invalid_ages)),
     "invalid_marks_records": int(len(invalid_marks)),
@@ -138,6 +154,7 @@ validation_report = {
            and invalid_courses.empty
            and invalid_dates.empty
            and invalid_emails.empty
+           and invalid_phones.empty
            and data.isnull().sum().sum() == 0
            and duplicate_records.sum() > 0
         else "PASSED"
