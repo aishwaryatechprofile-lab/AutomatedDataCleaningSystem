@@ -21,6 +21,7 @@ date_column = rules["date_column"]
 date_format = rules["date_format"]
 email_column = rules["email_column"]
 phone_column = rules["phone_column"]
+pincode_column = rules["pincode_column"]
 # Find the cleaned CSV file
 file_path = project_folder / "data" / "cleaned_data.csv"
 
@@ -48,6 +49,13 @@ invalid_emails = data[
 invalid_phones = data[
     ~data[phone_column].astype(str).str.match(
         r"^\d{10}$",
+        na=False
+    )
+]
+# Find invalid PIN codes
+invalid_pincodes = data[
+    ~data[pincode_column].astype(str).str.match(
+        r"^\d{6}$",
         na=False
     )
 ]
@@ -122,6 +130,13 @@ phone_validation = {
     "invalid_values": invalid_phones[phone_column].tolist(),
     "status": "PASSED" if invalid_phones.empty else "FAILED"
 }
+# Prepare PIN code validation details
+pincode_validation = {
+    "expected_format": "6 digits",
+    "invalid_records": int(len(invalid_pincodes)),
+    "invalid_values": invalid_pincodes[pincode_column].tolist(),
+    "status": "PASSED" if invalid_pincodes.empty else "FAILED"
+}
 # Check for duplicate student records
 duplicate_records = data.duplicated(
     subset=["name", "age", "course", "marks"]
@@ -143,6 +158,7 @@ validation_report = {
     "date_validation": date_validation,
     "email_validation": email_validation,
     "phone_validation": phone_validation,
+    "pincode_validation": pincode_validation,
     "missing_values": int(data.isnull().sum().sum()),
     "invalid_age_records": int(len(invalid_ages)),
     "invalid_marks_records": int(len(invalid_marks)),
@@ -155,6 +171,7 @@ validation_report = {
            and invalid_dates.empty
            and invalid_emails.empty
            and invalid_phones.empty
+           and invalid_pincodes.empty
            and data.isnull().sum().sum() == 0
            and duplicate_records.sum() > 0
         else "PASSED"
