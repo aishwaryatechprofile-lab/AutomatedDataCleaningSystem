@@ -1,7 +1,7 @@
-student_id,name,age,course,marks
-101,Asha,21,Python,85
-102,Ravi,22,AI,90
-103,Meena,,Python,78
-104,Arun,21,AI,
-105,Asha,21,Python,85
-106,Kiran,twenty,AI,72
+student_id,name,age,course,marks,admission_date
+101,Asha,21,Python,85,2026-01-15
+102,Ravi,22,AI,90,2026-02-20
+103,Meena,,Python,78,2026-03-10
+104,Arun,21,AI,,2026-04-05
+105,Asha,21,Python,85,15/05/2026
+106,Kiran,twenty,AI,72,invalid-date

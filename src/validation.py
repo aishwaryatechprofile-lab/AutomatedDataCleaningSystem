@@ -17,11 +17,24 @@ max_age = rules["max_age"]
 min_marks = rules["min_marks"]
 max_marks = rules["max_marks"]
 allowed_courses = rules["allowed_courses"]
+date_column = rules["date_column"]
+date_format = rules["date_format"]
 # Find the cleaned CSV file
 file_path = project_folder / "data" / "cleaned_data.csv"
 
 # Read the cleaned data
 data = pd.read_csv(file_path)
+# Convert dates using the configured date format
+converted_dates = pd.to_datetime(
+    data[date_column],
+    format=date_format,
+    errors="coerce"
+)
+
+# Find invalid or incorrectly formatted dates
+invalid_dates = data[
+    converted_dates.isna()
+]
 # Find course values that are not in the allowed list
 invalid_courses = data[
     ~data["course"].isin(allowed_courses)
@@ -73,7 +86,13 @@ course_validation = {
     "invalid_values": invalid_courses["course"].unique().tolist(),
     "status": "PASSED" if invalid_courses.empty else "FAILED"
 }
-
+# Prepare date validation details
+date_validation = {
+    "expected_format": date_format,
+    "invalid_records": int(len(invalid_dates)),
+    "invalid_values": invalid_dates[date_column].tolist(),
+    "status": "PASSED" if invalid_dates.empty else "FAILED"
+}
 # Check for duplicate student records
 duplicate_records = data.duplicated(
     subset=["name", "age", "course", "marks"]
@@ -92,6 +111,7 @@ validation_report = {
     "age_range_validation": age_range_validation,
     "marks_range_validation": marks_range_validation,
     "course_validation": course_validation,
+    "date_validation": date_validation,
     "missing_values": int(data.isnull().sum().sum()),
     "invalid_age_records": int(len(invalid_ages)),
     "invalid_marks_records": int(len(invalid_marks)),
@@ -101,12 +121,14 @@ validation_report = {
         if invalid_ages.empty
            and invalid_marks.empty
            and invalid_courses.empty
+           and invalid_dates.empty
            and data.isnull().sum().sum() == 0
            and duplicate_records.sum() > 0
         else "PASSED"
         if invalid_ages.empty
            and invalid_marks.empty
            and invalid_courses.empty
+           and invalid_dates.empty
            and data.isnull().sum().sum() == 0
         else "FAILED"
     )

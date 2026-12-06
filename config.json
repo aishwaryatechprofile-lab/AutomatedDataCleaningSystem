@@ -5,6 +5,8 @@
         "max_age": 120,
         "min_marks": 0,
         "max_marks": 100,
-        "allowed_courses": ["Python", "AI"]
+        "allowed_courses": ["Python", "AI"],
+        "date_column": "admission_date",
+        "date_format": "%Y-%m-%d"
     }
 }
