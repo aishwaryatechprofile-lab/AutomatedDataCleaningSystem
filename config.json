@@ -11,6 +11,7 @@
         "email_column": "email",
         "phone_column": "phone",
         "pincode_column": "pincode",
-        "address_column": "address"
+        "address_column": "address",
+        "name_column": "name"
     }
 }

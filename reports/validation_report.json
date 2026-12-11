@@ -66,9 +66,18 @@
         ],
         "status": "FAILED"
     },
-    "missing_values": 1,
+    "name_validation": {
+        "expected_format": "Letters and spaces only",
+        "invalid_records": 2,
+        "invalid_values": [
+            NaN,
+            "Kiran123"
+        ],
+        "status": "FAILED"
+    },
+    "missing_values": 2,
     "invalid_age_records": 0,
     "invalid_marks_records": 0,
-    "duplicate_records": 1,
+    "duplicate_records": 0,
     "validation_status": "FAILED"
 }

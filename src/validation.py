@@ -23,6 +23,7 @@ email_column = rules["email_column"]
 phone_column = rules["phone_column"]
 pincode_column = rules["pincode_column"]
 address_column = rules["address_column"]
+name_column = rules["name_column"]
 # Find the cleaned CSV file
 file_path = project_folder / "data" / "cleaned_data.csv"
 
@@ -66,6 +67,15 @@ invalid_addresses = data[
     (data[address_column].astype(str).str.strip() == "") |
     data[address_column].astype(str).str.match(
         r"^\d+$",
+        na=False
+    )
+]
+# Find invalid names
+invalid_names = data[
+    data[name_column].isna() |
+    (data[name_column].astype(str).str.strip() == "") |
+    ~data[name_column].astype(str).str.match(
+        r"^[A-Za-z ]+$",
         na=False
     )
 ]
@@ -154,6 +164,13 @@ address_validation = {
     "invalid_values": invalid_addresses[address_column].tolist(),
     "status": "PASSED" if invalid_addresses.empty else "FAILED"
 }
+# Prepare name validation details
+name_validation = {
+    "expected_format": "Letters and spaces only",
+    "invalid_records": int(len(invalid_names)),
+    "invalid_values": invalid_names[name_column].tolist(),
+    "status": "PASSED" if invalid_names.empty else "FAILED"
+}
 # Check for duplicate student records
 duplicate_records = data.duplicated(
     subset=["name", "age", "course", "marks"]
@@ -177,6 +194,7 @@ validation_report = {
     "phone_validation": phone_validation,
     "pincode_validation": pincode_validation,
     "address_validation": address_validation,
+    "name_validation": name_validation,
     "missing_values": int(data.isnull().sum().sum()),
     "invalid_age_records": int(len(invalid_ages)),
     "invalid_marks_records": int(len(invalid_marks)),
@@ -191,6 +209,7 @@ validation_report = {
            and invalid_phones.empty
            and invalid_pincodes.empty
            and invalid_addresses.empty
+           and invalid_names.empty
            and data.isnull().sum().sum() == 0
            and duplicate_records.sum() > 0
         else "PASSED"
