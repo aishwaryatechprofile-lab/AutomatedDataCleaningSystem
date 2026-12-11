@@ -1,6 +1,6 @@
 {
     "total_rows": 6,
-    "total_columns": 9,
+    "total_columns": 10,
     "age_range_validation": {
         "minimum_allowed": 0,
         "maximum_allowed": 120,
@@ -57,7 +57,16 @@
         ],
         "status": "FAILED"
     },
-    "missing_values": 0,
+    "address_validation": {
+        "expected_format": "Valid address (not empty or numeric only)",
+        "invalid_records": 2,
+        "invalid_values": [
+            NaN,
+            "12345"
+        ],
+        "status": "FAILED"
+    },
+    "missing_values": 1,
     "invalid_age_records": 0,
     "invalid_marks_records": 0,
     "duplicate_records": 1,

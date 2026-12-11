@@ -1,10 +1,10 @@
 {
     "total_rows": 6,
-    "total_columns": 9,
-    "total_missing_values": 2,
-    "data_quality_score": 96.3,
+    "total_columns": 10,
+    "total_missing_values": 3,
+    "data_quality_score": 95.0,
     "data_quality_grade": "Excellent",
-    "data_quality_summary": "Excellent quality - 96.3/100",
+    "data_quality_summary": "Excellent quality - 95.0/100",
     "column_completeness_score": {
         "student_id": 100.0,
         "name": 100.0,
@@ -14,7 +14,8 @@
         "admission_date": 100.0,
         "email": 100.0,
         "phone": 100.0,
-        "pincode": 100.0
+        "pincode": 100.0,
+        "address": 83.33
     },
     "column_quality_grade": {
         "student_id": "Excellent",
@@ -25,7 +26,8 @@
         "admission_date": "Excellent",
         "email": "Excellent",
         "phone": "Excellent",
-        "pincode": "Excellent"
+        "pincode": "Excellent",
+        "address": "Good"
     },
     "column_names": [
         "student_id",
@@ -36,7 +38,8 @@
         "admission_date",
         "email",
         "phone",
-        "pincode"
+        "pincode",
+        "address"
     ],
     "column_data_types": {
         "student_id": "int64",
@@ -47,7 +50,8 @@
         "admission_date": "str",
         "email": "str",
         "phone": "str",
-        "pincode": "str"
+        "pincode": "str",
+        "address": "str"
     },
     "data_type_validation": {
         "student_id": {
@@ -85,7 +89,8 @@
         "admission_date": 6,
         "email": 6,
         "phone": 6,
-        "pincode": 6
+        "pincode": 6,
+        "address": 5
     },
     "unique_value_percentage": {
         "student_id": 100.0,
@@ -96,7 +101,8 @@
         "admission_date": 100.0,
         "email": 100.0,
         "phone": 100.0,
-        "pincode": 100.0
+        "pincode": 100.0,
+        "address": 83.33
     },
     "most_frequent_value": {
         "student_id": "101",
@@ -107,7 +113,8 @@
         "admission_date": "15/05/2026",
         "email": "arun@gmail.com",
         "phone": "7654321098",
-        "pincode": "110001"
+        "pincode": "110001",
+        "address": "12345"
     },
     "constant_columns": [],
     "numerical_statistics": {
@@ -152,6 +159,10 @@
         "pincode": {
             "most_frequent": "110001",
             "frequency": 1
+        },
+        "address": {
+            "most_frequent": "12345",
+            "frequency": 1
         }
     },
     "data_types": {
@@ -163,7 +174,8 @@
         "admission_date": "str",
         "email": "str",
         "phone": "str",
-        "pincode": "str"
+        "pincode": "str",
+        "address": "str"
     },
     "invalid_age_values": [
         "twenty"
@@ -179,7 +191,8 @@
         "admission_date": 0,
         "email": 0,
         "phone": 0,
-        "pincode": 0
+        "pincode": 0,
+        "address": 1
     },
     "column_missing_percentage": {
         "student_id": 0.0,
@@ -190,7 +203,8 @@
         "admission_date": 0.0,
         "email": 0.0,
         "phone": 0.0,
-        "pincode": 0.0
+        "pincode": 0.0,
+        "address": 16.67
     },
     "column_duplicate_counts": {
         "student_id": 0,
@@ -201,7 +215,8 @@
         "admission_date": 0,
         "email": 0,
         "phone": 0,
-        "pincode": 0
+        "pincode": 0,
+        "address": 0
     },
     "missing_value_percentage": {
         "student_id": 0.0,
@@ -212,14 +227,15 @@
         "admission_date": 0.0,
         "email": 0.0,
         "phone": 0.0,
-        "pincode": 0.0
+        "pincode": 0.0,
+        "address": 16.67
     },
     "missing_values_per_row": [
         0,
         0,
         1,
         1,
-        0,
+        1,
         0
     ],
     "duplicate_rows": [

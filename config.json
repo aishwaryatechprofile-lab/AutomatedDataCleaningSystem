@@ -10,6 +10,7 @@
         "date_format": "%Y-%m-%d",
         "email_column": "email",
         "phone_column": "phone",
-        "pincode_column": "pincode"
+        "pincode_column": "pincode",
+        "address_column": "address"
     }
 }
