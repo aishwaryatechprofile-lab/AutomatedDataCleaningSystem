@@ -1,13 +1,13 @@
 {
     "total_rows": 6,
     "total_columns": 10,
-    "total_missing_values": 4,
-    "data_quality_score": 93.33,
+    "total_missing_values": 3,
+    "data_quality_score": 95.0,
     "data_quality_grade": "Excellent",
-    "data_quality_summary": "Excellent quality - 93.33/100",
+    "data_quality_summary": "Excellent quality - 95.0/100",
     "column_completeness_score": {
         "student_id": 100.0,
-        "name": 83.33,
+        "name": 100.0,
         "age": 83.33,
         "course": 100.0,
         "marks": 83.33,
@@ -19,7 +19,7 @@
     },
     "column_quality_grade": {
         "student_id": "Excellent",
-        "name": "Good",
+        "name": "Excellent",
         "age": "Good",
         "course": "Excellent",
         "marks": "Good",
@@ -87,7 +87,7 @@
         "course": 2,
         "marks": 4,
         "admission_date": 6,
-        "email": 6,
+        "email": 5,
         "phone": 6,
         "pincode": 6,
         "address": 5
@@ -99,19 +99,19 @@
         "course": 33.33,
         "marks": 66.67,
         "admission_date": 100.0,
-        "email": 100.0,
+        "email": 83.33,
         "phone": 100.0,
         "pincode": 100.0,
         "address": 83.33
     },
     "most_frequent_value": {
         "student_id": "101",
-        "name": "Arun",
+        "name": "Asha",
         "age": "21",
         "course": "AI",
         "marks": "85.0",
         "admission_date": "15/05/2026",
-        "email": "arun@gmail.com",
+        "email": "asha@gmail.com",
         "phone": "7654321098",
         "pincode": "110001",
         "address": "12345"
@@ -133,8 +133,8 @@
     },
     "categorical_statistics": {
         "name": {
-            "most_frequent": "Arun",
-            "frequency": 1
+            "most_frequent": "Asha",
+            "frequency": 2
         },
         "age": {
             "most_frequent": "21",
@@ -149,8 +149,8 @@
             "frequency": 1
         },
         "email": {
-            "most_frequent": "arun@gmail.com",
-            "frequency": 1
+            "most_frequent": "asha@gmail.com",
+            "frequency": 2
         },
         "phone": {
             "most_frequent": "7654321098",
@@ -184,7 +184,7 @@
     "invalid_age_percentage": 16.67,
     "missing_values": {
         "student_id": 0,
-        "name": 1,
+        "name": 0,
         "age": 1,
         "course": 0,
         "marks": 1,
@@ -196,7 +196,7 @@
     },
     "column_missing_percentage": {
         "student_id": 0.0,
-        "name": 16.67,
+        "name": 0.0,
         "age": 16.67,
         "course": 0.0,
         "marks": 16.67,
@@ -208,19 +208,19 @@
     },
     "column_duplicate_counts": {
         "student_id": 0,
-        "name": 0,
+        "name": 1,
         "age": 2,
         "course": 4,
         "marks": 1,
         "admission_date": 0,
-        "email": 0,
+        "email": 1,
         "phone": 0,
         "pincode": 0,
         "address": 0
     },
     "missing_value_percentage": {
         "student_id": 0.0,
-        "name": 16.67,
+        "name": 0.0,
         "age": 16.67,
         "course": 0.0,
         "marks": 16.67,
@@ -235,7 +235,7 @@
         0,
         1,
         1,
-        2,
+        1,
         0
     ],
     "duplicate_rows": [
@@ -249,5 +249,5 @@
     "total_duplicate_rows": 0,
     "duplicate_percentage": 0.0,
     "duplicate_status": "NO DUPLICATES",
-    "potential_duplicates": 0
+    "potential_duplicates": 1
 }

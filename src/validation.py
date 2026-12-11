@@ -20,6 +20,7 @@ allowed_courses = rules["allowed_courses"]
 date_column = rules["date_column"]
 date_format = rules["date_format"]
 email_column = rules["email_column"]
+duplicate_email_check = rules["duplicate_email_check"]
 phone_column = rules["phone_column"]
 pincode_column = rules["pincode_column"]
 address_column = rules["address_column"]
@@ -143,6 +144,20 @@ email_validation = {
     "invalid_values": invalid_emails[email_column].tolist(),
     "status": "PASSED" if invalid_emails.empty else "FAILED"
 }
+# Find duplicate email addresses
+if duplicate_email_check:
+    duplicate_emails = data[
+        data[email_column].duplicated(keep=False)
+        & data[email_column].notna()
+    ]
+else:
+    duplicate_emails = data.iloc[0:0]
+duplicate_email_validation = {
+    "enabled": duplicate_email_check,
+    "duplicate_records": int(len(duplicate_emails)),
+    "duplicate_values": duplicate_emails[email_column].tolist(),
+    "status": "PASSED" if duplicate_emails.empty else "FAILED"
+}
 # Prepare phone validation details
 phone_validation = {
     "expected_format": "10 digits",
@@ -191,6 +206,7 @@ validation_report = {
     "course_validation": course_validation,
     "date_validation": date_validation,
     "email_validation": email_validation,
+    "duplicate_email_validation": duplicate_email_validation,
     "phone_validation": phone_validation,
     "pincode_validation": pincode_validation,
     "address_validation": address_validation,
@@ -210,6 +226,7 @@ validation_report = {
            and invalid_pincodes.empty
            and invalid_addresses.empty
            and invalid_names.empty
+           and (duplicate_emails.empty or not duplicate_email_check)
            and data.isnull().sum().sum() == 0
            and duplicate_records.sum() > 0
         else "PASSED"
@@ -217,6 +234,7 @@ validation_report = {
            and invalid_marks.empty
            and invalid_courses.empty
            and invalid_dates.empty
+           and (duplicate_emails.empty or not duplicate_email_check)
            and data.isnull().sum().sum() == 0
         else "FAILED"
     )

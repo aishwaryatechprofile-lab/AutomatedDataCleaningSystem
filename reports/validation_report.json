@@ -32,10 +32,18 @@
         "status": "FAILED"
     },
     "email_validation": {
-        "invalid_records": 2,
+        "invalid_records": 1,
         "invalid_values": [
-            "ashagmail.com",
             "invalid-email"
+        ],
+        "status": "FAILED"
+    },
+    "duplicate_email_validation": {
+        "enabled": true,
+        "duplicate_records": 2,
+        "duplicate_values": [
+            "asha@gmail.com",
+            "asha@gmail.com"
         ],
         "status": "FAILED"
     },
@@ -68,16 +76,15 @@
     },
     "name_validation": {
         "expected_format": "Letters and spaces only",
-        "invalid_records": 2,
+        "invalid_records": 1,
         "invalid_values": [
-            NaN,
             "Kiran123"
         ],
         "status": "FAILED"
     },
-    "missing_values": 2,
+    "missing_values": 1,
     "invalid_age_records": 0,
     "invalid_marks_records": 0,
-    "duplicate_records": 0,
+    "duplicate_records": 1,
     "validation_status": "FAILED"
 }
