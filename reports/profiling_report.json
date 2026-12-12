@@ -89,7 +89,7 @@
         "admission_date": 6,
         "email": 5,
         "phone": 5,
-        "pincode": 6,
+        "pincode": 5,
         "address": 5
     },
     "unique_value_percentage": {
@@ -101,7 +101,7 @@
         "admission_date": 100.0,
         "email": 83.33,
         "phone": 83.33,
-        "pincode": 100.0,
+        "pincode": 83.33,
         "address": 83.33
     },
     "most_frequent_value": {
@@ -113,7 +113,7 @@
         "admission_date": "15/05/2026",
         "email": "asha@gmail.com",
         "phone": "9876543210",
-        "pincode": "110001",
+        "pincode": "575001",
         "address": "Mangalore"
     },
     "constant_columns": [],
@@ -157,8 +157,8 @@
             "frequency": 2
         },
         "pincode": {
-            "most_frequent": "110001",
-            "frequency": 1
+            "most_frequent": "575001",
+            "frequency": 2
         },
         "address": {
             "most_frequent": "Mangalore",
@@ -215,7 +215,7 @@
         "admission_date": 0,
         "email": 1,
         "phone": 1,
-        "pincode": 0,
+        "pincode": 1,
         "address": 1
     },
     "missing_value_percentage": {

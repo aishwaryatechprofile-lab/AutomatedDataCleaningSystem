@@ -65,6 +65,15 @@
         ],
         "status": "FAILED"
     },
+    "duplicate_pincode_validation": {
+        "enabled": true,
+        "duplicate_records": 2,
+        "duplicate_values": [
+            "575001",
+            "575001"
+        ],
+        "status": "FAILED"
+    },
     "phone_validation": {
         "expected_format": "10 digits",
         "invalid_records": 1,
@@ -75,9 +84,8 @@
     },
     "pincode_validation": {
         "expected_format": "6 digits",
-        "invalid_records": 2,
+        "invalid_records": 1,
         "invalid_values": [
-            "57500",
             "ABC123"
         ],
         "status": "FAILED"

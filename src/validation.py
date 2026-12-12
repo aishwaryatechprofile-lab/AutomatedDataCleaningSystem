@@ -23,6 +23,7 @@ email_column = rules["email_column"]
 duplicate_email_check = rules["duplicate_email_check"]
 duplicate_phone_check = rules["duplicate_phone_check"]
 duplicate_address_check = rules["duplicate_address_check"]
+duplicate_pincode_check = rules["duplicate_pincode_check"]
 phone_column = rules["phone_column"]
 pincode_column = rules["pincode_column"]
 address_column = rules["address_column"]
@@ -191,6 +192,22 @@ duplicate_address_validation = {
     "duplicate_values": duplicate_addresses[address_column].tolist(),
     "status": "PASSED" if duplicate_addresses.empty else "FAILED"
 }
+# Find duplicate PIN codes
+if duplicate_pincode_check:
+    duplicate_pincodes = data[
+        data[pincode_column].duplicated(keep=False)
+        & data[pincode_column].notna()
+    ]
+else:
+    duplicate_pincodes = data.iloc[0:0]
+
+# Prepare duplicate PIN code validation details
+duplicate_pincode_validation = {
+    "enabled": duplicate_pincode_check,
+    "duplicate_records": int(len(duplicate_pincodes)),
+    "duplicate_values": duplicate_pincodes[pincode_column].tolist(),
+    "status": "PASSED" if duplicate_pincodes.empty else "FAILED"
+}
 # Prepare phone validation details
 phone_validation = {
     "expected_format": "10 digits",
@@ -242,6 +259,7 @@ validation_report = {
     "duplicate_email_validation": duplicate_email_validation,
     "duplicate_phone_validation": duplicate_phone_validation,
     "duplicate_address_validation": duplicate_address_validation,
+    "duplicate_pincode_validation": duplicate_pincode_validation,
     "phone_validation": phone_validation,
     "pincode_validation": pincode_validation,
     "address_validation": address_validation,
@@ -264,6 +282,7 @@ validation_report = {
            and (duplicate_emails.empty or not duplicate_email_check)
            and (duplicate_phones.empty or not duplicate_phone_check)
            and (duplicate_addresses.empty or not duplicate_address_check)
+           and (duplicate_pincodes.empty or not duplicate_pincode_check)
            and data.isnull().sum().sum() == 0
            and duplicate_records.sum() > 0
         else "PASSED"
@@ -274,6 +293,7 @@ validation_report = {
            and (duplicate_emails.empty or not duplicate_email_check)
            and (duplicate_phones.empty or not duplicate_phone_check)
            and (duplicate_addresses.empty or not duplicate_address_check)
+           and (duplicate_pincodes.empty or not duplicate_pincode_check)
            and data.isnull().sum().sum() == 0
         else "FAILED"
     )
