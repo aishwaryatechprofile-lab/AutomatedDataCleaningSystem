@@ -4,5 +4,5 @@ student_id,name,age,course,marks,admission_date,email,phone,pincode,address
 102,Ravi,22,AI,90,2026-02-20,ravi123@gmail.com,8765432109,560001,Udupi
 103,Meena,,Python,78,2026-03-10,meena@yahoo.com,7654321098,110001,Bangalore
 104,Arun,21,AI,,2026-04-05,arun@gmail.com,9123456780,400001,Mysore
-105,Asha,21,Python,85,15/05/2026,asha@gmail.com,9876543210,57500,
+105,Asha,21,Python,85,15/05/2026,asha@gmail.com,9876543210,57500,Mangalore
 106,Kiran123,twenty,AI,72,invalid-date,invalid-email,abc1234567,ABC123,12345

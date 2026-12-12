@@ -56,6 +56,15 @@
         ],
         "status": "FAILED"
     },
+    "duplicate_address_validation": {
+        "enabled": true,
+        "duplicate_records": 2,
+        "duplicate_values": [
+            "Mangalore",
+            "Mangalore"
+        ],
+        "status": "FAILED"
+    },
     "phone_validation": {
         "expected_format": "10 digits",
         "invalid_records": 1,
@@ -75,9 +84,8 @@
     },
     "address_validation": {
         "expected_format": "Valid address (not empty or numeric only)",
-        "invalid_records": 2,
+        "invalid_records": 1,
         "invalid_values": [
-            NaN,
             "12345"
         ],
         "status": "FAILED"
@@ -90,7 +98,7 @@
         ],
         "status": "FAILED"
     },
-    "missing_values": 1,
+    "missing_values": 0,
     "invalid_age_records": 0,
     "invalid_marks_records": 0,
     "duplicate_records": 1,

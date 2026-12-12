@@ -14,6 +14,7 @@
         "address_column": "address",
         "name_column": "name",
         "duplicate_email_check": true,
-        "duplicate_phone_check": true
+        "duplicate_phone_check": true,
+        "duplicate_address_check": true
     }
 }
