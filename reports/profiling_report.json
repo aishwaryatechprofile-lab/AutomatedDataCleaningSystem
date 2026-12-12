@@ -88,7 +88,7 @@
         "marks": 4,
         "admission_date": 6,
         "email": 5,
-        "phone": 6,
+        "phone": 5,
         "pincode": 6,
         "address": 5
     },
@@ -100,7 +100,7 @@
         "marks": 66.67,
         "admission_date": 100.0,
         "email": 83.33,
-        "phone": 100.0,
+        "phone": 83.33,
         "pincode": 100.0,
         "address": 83.33
     },
@@ -112,7 +112,7 @@
         "marks": "85.0",
         "admission_date": "15/05/2026",
         "email": "asha@gmail.com",
-        "phone": "7654321098",
+        "phone": "9876543210",
         "pincode": "110001",
         "address": "12345"
     },
@@ -153,8 +153,8 @@
             "frequency": 2
         },
         "phone": {
-            "most_frequent": "7654321098",
-            "frequency": 1
+            "most_frequent": "9876543210",
+            "frequency": 2
         },
         "pincode": {
             "most_frequent": "110001",
@@ -214,7 +214,7 @@
         "marks": 1,
         "admission_date": 0,
         "email": 1,
-        "phone": 0,
+        "phone": 1,
         "pincode": 0,
         "address": 0
     },

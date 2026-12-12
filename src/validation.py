@@ -21,6 +21,7 @@ date_column = rules["date_column"]
 date_format = rules["date_format"]
 email_column = rules["email_column"]
 duplicate_email_check = rules["duplicate_email_check"]
+duplicate_phone_check = rules["duplicate_phone_check"]
 phone_column = rules["phone_column"]
 pincode_column = rules["pincode_column"]
 address_column = rules["address_column"]
@@ -158,6 +159,21 @@ duplicate_email_validation = {
     "duplicate_values": duplicate_emails[email_column].tolist(),
     "status": "PASSED" if duplicate_emails.empty else "FAILED"
 }
+# Find duplicate phone numbers
+if duplicate_phone_check:
+    duplicate_phones = data[
+        data[phone_column].duplicated(keep=False)
+        & data[phone_column].notna()
+    ]
+else:
+    duplicate_phones = data.iloc[0:0]
+# Prepare duplicate phone validation details
+duplicate_phone_validation = {
+    "enabled": duplicate_phone_check,
+    "duplicate_records": int(len(duplicate_phones)),
+    "duplicate_values": duplicate_phones[phone_column].tolist(),
+    "status": "PASSED" if duplicate_phones.empty else "FAILED"
+}
 # Prepare phone validation details
 phone_validation = {
     "expected_format": "10 digits",
@@ -207,6 +223,7 @@ validation_report = {
     "date_validation": date_validation,
     "email_validation": email_validation,
     "duplicate_email_validation": duplicate_email_validation,
+    "duplicate_phone_validation": duplicate_phone_validation,
     "phone_validation": phone_validation,
     "pincode_validation": pincode_validation,
     "address_validation": address_validation,
@@ -227,6 +244,7 @@ validation_report = {
            and invalid_addresses.empty
            and invalid_names.empty
            and (duplicate_emails.empty or not duplicate_email_check)
+           and (duplicate_phones.empty or not duplicate_phone_check)
            and data.isnull().sum().sum() == 0
            and duplicate_records.sum() > 0
         else "PASSED"
@@ -235,6 +253,7 @@ validation_report = {
            and invalid_courses.empty
            and invalid_dates.empty
            and (duplicate_emails.empty or not duplicate_email_check)
+           and (duplicate_phones.empty or not duplicate_phone_check)
            and data.isnull().sum().sum() == 0
         else "FAILED"
     )

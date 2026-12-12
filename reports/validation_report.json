@@ -47,11 +47,19 @@
         ],
         "status": "FAILED"
     },
+    "duplicate_phone_validation": {
+        "enabled": true,
+        "duplicate_records": 2,
+        "duplicate_values": [
+            "9876543210",
+            "9876543210"
+        ],
+        "status": "FAILED"
+    },
     "phone_validation": {
         "expected_format": "10 digits",
-        "invalid_records": 2,
+        "invalid_records": 1,
         "invalid_values": [
-            "98765",
             "abc1234567"
         ],
         "status": "FAILED"
