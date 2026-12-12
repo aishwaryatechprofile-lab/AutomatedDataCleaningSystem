@@ -44,6 +44,9 @@ converted_dates = pd.to_datetime(
 invalid_dates = data[
     converted_dates.isna()
 ]
+# Remove unnecessary spaces from email addresses
+data[email_column] = data[email_column].str.strip()
+
 # Find invalid email addresses
 invalid_emails = data[
     ~data[email_column].str.match(
