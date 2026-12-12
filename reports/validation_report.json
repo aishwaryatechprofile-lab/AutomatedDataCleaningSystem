@@ -49,8 +49,9 @@
     },
     "duplicate_phone_validation": {
         "enabled": true,
-        "duplicate_records": 2,
+        "duplicate_records": 3,
         "duplicate_values": [
+            "9876543210",
             "9876543210",
             "9876543210"
         ],

@@ -54,9 +54,12 @@ invalid_emails = data[
         na=False
     )
 ]
+# Remove unnecessary spaces from phone numbers
+data[phone_column] = data[phone_column].astype(str).str.strip()
+
 # Find invalid phone numbers
 invalid_phones = data[
-    ~data[phone_column].astype(str).str.match(
+    ~data[phone_column].str.match(
         r"^\d{10}$",
         na=False
     )
