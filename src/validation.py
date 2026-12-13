@@ -64,9 +64,12 @@ invalid_phones = data[
         na=False
     )
 ]
+# Remove unnecessary spaces from PIN codes
+data[pincode_column] = data[pincode_column].astype(str).str.strip()
+
 # Find invalid PIN codes
 invalid_pincodes = data[
-    ~data[pincode_column].astype(str).str.match(
+    ~data[pincode_column].str.match(
         r"^\d{6}$",
         na=False
     )
