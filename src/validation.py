@@ -84,10 +84,14 @@ invalid_addresses = data[
     )
 ]
 # Find invalid names
+# Remove unnecessary spaces from names
+data[name_column] = data[name_column].astype("string").str.strip()
+
+# Find invalid names
 invalid_names = data[
     data[name_column].isna() |
-    (data[name_column].astype(str).str.strip() == "") |
-    ~data[name_column].astype(str).str.match(
+    (data[name_column] == "") |
+    ~data[name_column].str.match(
         r"^[A-Za-z ]+$",
         na=False
     )
