@@ -74,11 +74,13 @@ invalid_pincodes = data[
         na=False
     )
 ]
+# Remove unnecessary spaces from addresses
+data[address_column] = data[address_column].astype("string").str.strip()
 # Find invalid addresses
 invalid_addresses = data[
     data[address_column].isna() |
-    (data[address_column].astype(str).str.strip() == "") |
-    data[address_column].astype(str).str.match(
+    (data[address_column] == "") |
+    data[address_column].str.match(
         r"^\d+$",
         na=False
     )
