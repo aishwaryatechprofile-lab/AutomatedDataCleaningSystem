@@ -63,7 +63,8 @@ data["marks"] = data["marks"].fillna(median_marks)
 # Check missing values after cleaning
 print("\nMissing Values After Cleaning:")
 print(data.isnull().sum())
-
+# Remove unnecessary spaces from addresses
+data["address"] = data["address"].astype("string").str.strip()
 # Create the output file path
 output_path = project_folder / "data" / "cleaned_data.csv"
 

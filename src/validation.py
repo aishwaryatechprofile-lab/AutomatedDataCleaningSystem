@@ -33,6 +33,8 @@ file_path = project_folder / "data" / "cleaned_data.csv"
 
 # Read the cleaned data
 data = pd.read_csv(file_path)
+# Remove unnecessary spaces from dates
+data[date_column] = data[date_column].astype("string").str.strip()
 # Convert dates using the configured date format
 converted_dates = pd.to_datetime(
     data[date_column],
@@ -76,6 +78,7 @@ invalid_pincodes = data[
 ]
 # Remove unnecessary spaces from addresses
 data[address_column] = data[address_column].astype("string").str.strip()
+
 # Find invalid addresses
 invalid_addresses = data[
     data[address_column].isna() |
