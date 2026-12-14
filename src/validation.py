@@ -316,7 +316,16 @@ validation_report = {
         else "FAILED"
     )
 }
+# Classify validation severity
+if validation_report["validation_status"] == "FAILED":
+    validation_severity = "CRITICAL"
+elif validation_report["validation_status"] == "PASSED WITH WARNINGS":
+    validation_severity = "WARNING"
+else:
+    validation_severity = "INFO"
 
+# Add severity to validation report
+validation_report["validation_severity"] = validation_severity
 # Create the reports folder
 reports_folder = project_folder / "reports"
 reports_folder.mkdir(exist_ok=True)
