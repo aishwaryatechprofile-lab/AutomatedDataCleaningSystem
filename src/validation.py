@@ -333,6 +333,16 @@ passed_checks = sum(
 
 # Calculate validation health score
 total_checks = len(validation_checks)
+# Count failed validation checks
+failed_checks = sum(
+    check["status"] == "FAILED"
+    for check in validation_checks
+)
+
+# Add validation check summary to report
+validation_report["total_validation_checks"] = total_checks
+validation_report["passed_validation_checks"] = passed_checks
+validation_report["failed_validation_checks"] = failed_checks
 
 validation_health_score = round(
     (passed_checks / total_checks) * 100,
