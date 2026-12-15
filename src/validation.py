@@ -341,6 +341,18 @@ validation_health_score = round(
 
 # Add health score to validation report
 validation_report["validation_health_score"] = validation_health_score
+# Classify validation health grade
+if validation_health_score >= 90:
+    validation_health_grade = "Excellent"
+elif validation_health_score >= 75:
+    validation_health_grade = "Good"
+elif validation_health_score >= 50:
+    validation_health_grade = "Needs Improvement"
+else:
+    validation_health_grade = "Poor"
+
+# Add health grade to validation report
+validation_report["validation_health_grade"] = validation_health_grade
 # Classify validation severity
 if validation_report["validation_status"] == "FAILED":
     validation_severity = "CRITICAL"
