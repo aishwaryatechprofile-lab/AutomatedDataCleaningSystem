@@ -112,6 +112,9 @@
     "invalid_marks_records": 0,
     "duplicate_records": 1,
     "validation_status": "FAILED",
+    "total_validation_checks": 13,
+    "passed_validation_checks": 3,
+    "failed_validation_checks": 10,
     "validation_health_score": 23.08,
     "validation_health_grade": "Poor",
     "validation_severity": "CRITICAL"
