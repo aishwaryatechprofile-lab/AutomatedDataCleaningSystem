@@ -316,6 +316,31 @@ validation_report = {
         else "FAILED"
     )
 }
+# Collect all validation checks
+validation_checks = [
+    check
+    for check in validation_report.values()
+    if isinstance(check, dict)
+    and "status" in check
+    and check.get("enabled", True)
+]
+
+# Count passed validation checks
+passed_checks = sum(
+    check["status"] == "PASSED"
+    for check in validation_checks
+)
+
+# Calculate validation health score
+total_checks = len(validation_checks)
+
+validation_health_score = round(
+    (passed_checks / total_checks) * 100,
+    2
+) if total_checks > 0 else 0
+
+# Add health score to validation report
+validation_report["validation_health_score"] = validation_health_score
 # Classify validation severity
 if validation_report["validation_status"] == "FAILED":
     validation_severity = "CRITICAL"
