@@ -112,5 +112,6 @@
     "invalid_marks_records": 0,
     "duplicate_records": 1,
     "validation_status": "FAILED",
+    "validation_health_score": 23.08,
     "validation_severity": "CRITICAL"
 }
