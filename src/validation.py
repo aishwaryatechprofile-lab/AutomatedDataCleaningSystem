@@ -308,6 +308,11 @@ validation_report = {
            and invalid_marks.empty
            and invalid_courses.empty
            and invalid_dates.empty
+           and invalid_emails.empty
+           and invalid_phones.empty
+           and invalid_pincodes.empty
+           and invalid_addresses.empty
+           and invalid_names.empty
            and (duplicate_emails.empty or not duplicate_email_check)
            and (duplicate_phones.empty or not duplicate_phone_check)
            and (duplicate_addresses.empty or not duplicate_address_check)
