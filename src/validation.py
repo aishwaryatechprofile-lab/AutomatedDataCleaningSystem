@@ -333,6 +333,74 @@ else:
 
 # Add status explanation to validation report
 validation_report["validation_status_explanation"] = validation_status_explanation
+
+# Generate validation recommendations
+validation_recommendations = []
+if not invalid_ages.empty:
+    validation_recommendations.append(
+        "Check invalid age values and enter valid ages."
+    )
+
+if not invalid_marks.empty:
+    validation_recommendations.append(
+        "Check invalid marks and enter values between 0 and 100."
+    )
+
+if not invalid_courses.empty:
+    validation_recommendations.append(
+        "Use only the allowed course names."
+    )
+
+if not invalid_dates.empty:
+    validation_recommendations.append(
+        "Correct invalid dates using the configured date format."
+    )
+
+if not invalid_emails.empty:
+    validation_recommendations.append(
+        "Enter valid email addresses."
+    )
+
+if not invalid_phones.empty:
+    validation_recommendations.append(
+        "Enter valid 10-digit phone numbers."
+    )
+
+if not invalid_pincodes.empty:
+    validation_recommendations.append(
+        "Enter valid 6-digit PIN codes."
+    )
+
+if not invalid_addresses.empty:
+    validation_recommendations.append(
+        "Check invalid address values."
+    )
+
+if not invalid_names.empty:
+    validation_recommendations.append(
+        "Remove numbers and invalid characters from names."
+    )
+if not duplicate_emails.empty:
+    validation_recommendations.append(
+        "Remove or correct duplicate email addresses."
+    )
+
+if not duplicate_phones.empty:
+    validation_recommendations.append(
+        "Remove or correct duplicate phone numbers."
+    )
+
+if not duplicate_addresses.empty:
+    validation_recommendations.append(
+        "Review and correct duplicate addresses."
+    )
+
+if not duplicate_pincodes.empty:
+    validation_recommendations.append(
+        "Review and correct duplicate PIN codes."
+    )
+# Add recommendations to validation report
+validation_report["validation_recommendations"] = validation_recommendations
 # Collect all validation checks
 validation_checks = [
     check
