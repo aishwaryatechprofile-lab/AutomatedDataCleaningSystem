@@ -113,6 +113,18 @@
     "duplicate_records": 1,
     "validation_status": "FAILED",
     "validation_status_explanation": "One or more validation checks failed.",
+    "validation_recommendations": [
+        "Correct invalid dates using the configured date format.",
+        "Enter valid email addresses.",
+        "Enter valid 10-digit phone numbers.",
+        "Enter valid 6-digit PIN codes.",
+        "Check invalid address values.",
+        "Remove numbers and invalid characters from names.",
+        "Remove or correct duplicate email addresses.",
+        "Remove or correct duplicate phone numbers.",
+        "Review and correct duplicate addresses.",
+        "Review and correct duplicate PIN codes."
+    ],
     "total_validation_checks": 13,
     "passed_validation_checks": 3,
     "failed_validation_checks": 10,
