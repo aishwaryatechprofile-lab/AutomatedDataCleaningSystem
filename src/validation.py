@@ -321,6 +321,18 @@ validation_report = {
         else "FAILED"
     )
 }
+# Explain the overall validation status
+if validation_report["validation_status"] == "PASSED":
+    validation_status_explanation = "All validation checks passed successfully."
+
+elif validation_report["validation_status"] == "PASSED WITH WARNINGS":
+    validation_status_explanation = "Validation passed, but duplicate records were detected."
+
+else:
+    validation_status_explanation = "One or more validation checks failed."
+
+# Add status explanation to validation report
+validation_report["validation_status_explanation"] = validation_status_explanation
 # Collect all validation checks
 validation_checks = [
     check
