@@ -112,6 +112,7 @@
     "invalid_marks_records": 0,
     "duplicate_records": 1,
     "validation_status": "FAILED",
+    "validation_status_explanation": "One or more validation checks failed.",
     "total_validation_checks": 13,
     "passed_validation_checks": 3,
     "failed_validation_checks": 10,
