@@ -16,6 +16,21 @@
         "duplicate_email_check": true,
         "duplicate_phone_check": true,
         "duplicate_address_check": true,
-        "duplicate_pincode_check": true
+        "duplicate_pincode_check": true,
+        "recommendations": {
+            "invalid_age": "Check invalid age values and enter valid ages.",
+            "invalid_marks": "Check invalid marks and enter values between 0 and 100.",
+            "invalid_course": "Use only the allowed course names.",
+            "invalid_date": "Correct invalid dates using the configured date format.",
+            "invalid_email": "Enter valid email addresses.",
+            "invalid_phone": "Enter valid 10-digit phone numbers.",
+            "invalid_pincode": "Enter valid 6-digit PIN codes.",
+            "invalid_address": "Check invalid address values.",
+            "invalid_name": "Remove numbers and invalid characters from names.",
+            "duplicate_email": "Remove or correct duplicate email addresses.",
+            "duplicate_phone": "Remove or correct duplicate phone numbers.",
+            "duplicate_address": "Review and correct duplicate addresses.",
+            "duplicate_pincode": "Review and correct duplicate PIN codes."
+        }
     }
 }

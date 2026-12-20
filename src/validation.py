@@ -12,6 +12,7 @@ with open(config_path, "r") as file:
     config = json.load(file)
 
 rules = config["validation_rules"]
+recommendation_rules = rules["recommendations"]
 min_age = rules["min_age"]
 max_age = rules["max_age"]
 min_marks = rules["min_marks"]
@@ -338,66 +339,66 @@ validation_report["validation_status_explanation"] = validation_status_explanati
 validation_recommendations = []
 if not invalid_ages.empty:
     validation_recommendations.append(
-        "Check invalid age values and enter valid ages."
+        recommendation_rules["invalid_age"]
     )
 
 if not invalid_marks.empty:
     validation_recommendations.append(
-        "Check invalid marks and enter values between 0 and 100."
+        recommendation_rules["invalid_marks"]
     )
 
 if not invalid_courses.empty:
     validation_recommendations.append(
-        "Use only the allowed course names."
+        recommendation_rules["invalid_course"]
     )
 
 if not invalid_dates.empty:
     validation_recommendations.append(
-        "Correct invalid dates using the configured date format."
+        recommendation_rules["invalid_date"]
     )
 
 if not invalid_emails.empty:
     validation_recommendations.append(
-        "Enter valid email addresses."
+        recommendation_rules["invalid_email"]
     )
 
 if not invalid_phones.empty:
     validation_recommendations.append(
-        "Enter valid 10-digit phone numbers."
+        recommendation_rules["invalid_phone"]
     )
 
 if not invalid_pincodes.empty:
     validation_recommendations.append(
-        "Enter valid 6-digit PIN codes."
+        recommendation_rules["invalid_pincode"]
     )
 
 if not invalid_addresses.empty:
     validation_recommendations.append(
-        "Check invalid address values."
+        recommendation_rules["invalid_address"]
     )
 
 if not invalid_names.empty:
     validation_recommendations.append(
-        "Remove numbers and invalid characters from names."
+        recommendation_rules["invalid_name"]
     )
 if not duplicate_emails.empty:
     validation_recommendations.append(
-        "Remove or correct duplicate email addresses."
+        recommendation_rules["duplicate_email"]
     )
 
 if not duplicate_phones.empty:
     validation_recommendations.append(
-        "Remove or correct duplicate phone numbers."
+        recommendation_rules["duplicate_phone"]
     )
 
 if not duplicate_addresses.empty:
     validation_recommendations.append(
-        "Review and correct duplicate addresses."
+        recommendation_rules["duplicate_address"]
     )
 
 if not duplicate_pincodes.empty:
     validation_recommendations.append(
-        "Review and correct duplicate PIN codes."
+        recommendation_rules["duplicate_pincode"]
     )
 # Add recommendations to validation report
 validation_report["validation_recommendations"] = validation_recommendations
