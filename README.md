@@ -27,21 +27,34 @@ It helps identify data quality issues, clean datasets, and generate reports auto
 - Detects duplicate and potential duplicate records.
 
 ### 2. Data Cleaning
-- Handles missing values.
-- Converts invalid age values into appropriate numeric values.
-- Fills missing numerical values using the median.
-- Saves the cleaned dataset.
+- Handles missing values in numerical columns.
+- Converts invalid age values into missing values.
+- Fills missing numerical values using median imputation.
+- Normalizes text values by removing unnecessary spaces.
+- Cleans and standardizes data fields.
+- Identifies potential duplicate records.
+- Saves the cleaned dataset as a CSV file.
+- Records cleaning activities in a JSON cleaning log.
 
 ### 3. Data Validation
-- Checks for missing values.
-- Identifies invalid age and marks values.
-- Detects duplicate records.
-- Generates a validation report.
+- Checks for missing and invalid values.
+- Validates age and marks ranges.
+- Validates course names and admission dates.
+- Validates email addresses, phone numbers, and pincodes.
+- Checks names and addresses for invalid values.
+- Detects duplicate emails, phone numbers, addresses, and pincodes.
+- Calculates validation health score and health grade.
+- Classifies validation severity.
+- Generates configurable recommendations.
+- Produces a detailed JSON validation report.
 
 ### 4. Workflow Automation
-- Runs profiling, cleaning, and validation through a single Python file.
-- Saves reports automatically in the reports folder.
-
+- Executes the complete data processing pipeline through main.py.
+- Integrates dataset profiling, data cleaning, and data validation.
+- Uses configurable validation rules from config.json.
+- Generates profiling, cleaning, and validation reports automatically.
+- Saves cleaned datasets and reports in their respective folders.
+- Displays the overall validation status after execution.
 ## Technologies Used
 
 - Python
@@ -71,24 +84,43 @@ AutomatedDataCleaningSystem/
 |
 |-- main.py
 |-- config.json
+|-- requirements.txt
 |-- README.md
 |-- .gitignore
 ```
+
+
+
 ## How to Run the Project
 
-1. Install Python.
-2. Install Pandas:
+1. Install Python 3.13.
+2. Open the project folder in PowerShell.
+3. Create a virtual environment (first-time setup only):
 
 ```bash
-pip install pandas
+python -m venv .venv
 ```
 
-3. Open the project folder in PowerShell or a terminal.
-4. Run the following command:
+4. Activate the virtual environment:
+
+```bash
+.venv\Scripts\Activate.ps1
+```
+
+5. Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+6. Run the project:
 
 ```bash
 python main.py
 ```
+
+
+
 
 ## Output
 
