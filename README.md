@@ -55,6 +55,22 @@ It helps identify data quality issues, clean datasets, and generate reports auto
 - Generates profiling, cleaning, and validation reports automatically.
 - Saves cleaned datasets and reports in their respective folders.
 - Displays the overall validation status after execution.
+
+## System Architecture
+
+The Automated Data Cleaning & Validation System follows a modular pipeline architecture. The main.py file controls the execution of three independent Python modules.
+
+### Workflow
+
+1. **Input Dataset:** The system reads the sample dataset from `data/sample_data.csv`.
+2. **Dataset Profiling:** The `src/profiling.py` module analyzes the dataset structure, data types, missing values, statistics, and duplicate records.
+3. **Data Cleaning:** The `src/cleaning.py` module handles missing values, converts invalid age values, performs median imputation, and saves the cleaned dataset.
+4. **Data Validation:** The `src/validation.py` module checks data quality, identifies invalid and duplicate values, calculates the validation health score, and generates recommendations.
+5. **Output Generation:** The system saves the cleaned dataset and JSON reports in the `data/` and `reports/` folders.
+
+### Module Execution
+
+The `main.py` file uses Python's subprocess module to execute the profiling, cleaning, and validation modules in sequence. It also handles execution errors and stops the pipeline if a module fails.
 ## Technologies Used
 
 - Python
