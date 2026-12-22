@@ -150,6 +150,36 @@ The project is divided into independent Python modules. Each module performs a s
 - Generates recommendations based on data quality issues.
 - Determines the overall validation status.
 - Saves the validation report in JSON format.
+
+## Sample Input and Output
+
+### Input Dataset
+
+The system uses `data/sample_data.csv` as the original input dataset.
+
+The sample dataset contains:
+
+- Missing age and marks values.
+- Invalid age values.
+- Invalid names, email addresses, and phone numbers.
+- Invalid pincodes and addresses.
+- Duplicate student details.
+
+### Cleaned Dataset
+
+After the cleaning process, the system generates `data/cleaned_data.csv`.
+
+The cleaning process:
+
+- Converts invalid age values into missing values.
+- Fills missing age values using the median.
+- Fills missing marks using the median.
+- Identifies potential duplicate records.
+
+### Validation Results
+
+The validation module checks the cleaned dataset and generates a JSON report containing data quality results, duplicate records, health score, severity, and recommendations.
+
 ## How to Run the Project
 
 1. Install Python 3.13.
