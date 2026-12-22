@@ -115,6 +115,41 @@ flowchart TD
     D --> E[Cleaned Dataset]
     D --> F[JSON Reports]
 ```
+## Module Description
+The project is divided into independent Python modules. Each module performs a specific task in the automated data processing pipeline.
+### 1. main.py
+
+- Acts as the main controller of the project.
+- Executes profiling, cleaning, and validation modules in sequence.
+- Uses Python's subprocess module to run each module.
+- Handles errors during module execution.
+- Displays the final project execution summary.
+### 2. profiling.py
+
+- Reads the input dataset from the CSV file.
+- Displays the dataset shape and column names.
+- Identifies missing values and duplicate records.
+- Detects invalid age values.
+- Generates a profiling report in JSON format.
+### 3. cleaning.py
+
+- Reads the original dataset.
+- Handles missing values in the dataset.
+- Converts invalid age values into missing values.
+- Uses median imputation to fill missing age and marks.
+- Identifies potential duplicate records.
+- Saves the cleaned dataset as a CSV file.
+- Generates a cleaning log in JSON format.
+### 4. validation.py
+
+- Reads the cleaned dataset.
+- Checks missing values and invalid data.
+- Identifies duplicate records and duplicate field values.
+- Calculates the validation health score.
+- Assigns a validation health grade and severity level.
+- Generates recommendations based on data quality issues.
+- Determines the overall validation status.
+- Saves the validation report in JSON format.
 ## How to Run the Project
 
 1. Install Python 3.13.
