@@ -105,8 +105,16 @@ AutomatedDataCleaningSystem/
 |-- .gitignore
 ```
 
-
-
+## Data Flow Diagram
+The system follows a sequential data flow. The input CSV dataset passes through profiling, cleaning, and validation stages. The final cleaned dataset and JSON reports are saved in their respective folders.
+```mermaid
+flowchart TD
+    A[Input Dataset<br/>sample_data.csv] --> B[Dataset Profiling]
+    B --> C[Data Cleaning]
+    C --> D[Data Validation]
+    D --> E[Cleaned Dataset]
+    D --> F[JSON Reports]
+```
 ## How to Run the Project
 
 1. Install Python 3.13.
