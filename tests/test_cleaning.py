@@ -35,6 +35,11 @@ class TestCleaning(unittest.TestCase):
         cleaned_data = pd.read_csv(cleaned_file)
         # Check the number of rows after cleaning
         self.assertEqual(len(cleaned_data), 6)
+        # Check whether invalid age was replaced with the median
+        self.assertEqual(cleaned_data.loc[5, "age"], 21)
+
+        # Check whether missing marks were replaced with the median
+        self.assertEqual(cleaned_data.loc[3, "marks"], 85)
 
         # Check that age and marks have no missing values
         self.assertFalse(cleaned_data["age"].isnull().any())
@@ -51,6 +56,11 @@ class TestCleaning(unittest.TestCase):
         # Check that the log contains the expected information
         self.assertIn("missing_ages_filled", cleaning_log)
         self.assertIn("missing_marks_filled", cleaning_log)
+        # Check the exact cleaning log values
+        self.assertEqual(cleaning_log["missing_ages_filled"], 2)
+        self.assertEqual(cleaning_log["missing_marks_filled"], 1)
+        self.assertEqual(cleaning_log["potential_duplicates_detected"], 1)
+        self.assertEqual(cleaning_log["total_rows_after_cleaning"], 6)
 
 
 if __name__ == "__main__":
