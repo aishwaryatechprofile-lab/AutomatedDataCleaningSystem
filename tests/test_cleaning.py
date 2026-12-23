@@ -1,0 +1,57 @@
+
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+import pandas as pd
+
+
+# Find the main project folder
+PROJECT_FOLDER = Path(__file__).resolve().parent.parent
+
+
+class TestCleaning(unittest.TestCase):
+
+    def test_cleaning_process(self):
+
+        # Run the cleaning module
+        result = subprocess.run(
+            [sys.executable, "-m", "src.cleaning"],
+            cwd=PROJECT_FOLDER,
+            capture_output=True,
+            text=True
+        )
+
+        # Check whether cleaning ran successfully
+        self.assertEqual(result.returncode, 0)
+
+        # Check whether the cleaned CSV file exists
+        cleaned_file = PROJECT_FOLDER / "data" / "cleaned_data.csv"
+        self.assertTrue(cleaned_file.exists())
+
+        # Read the cleaned dataset
+        cleaned_data = pd.read_csv(cleaned_file)
+        # Check the number of rows after cleaning
+        self.assertEqual(len(cleaned_data), 6)
+
+        # Check that age and marks have no missing values
+        self.assertFalse(cleaned_data["age"].isnull().any())
+        self.assertFalse(cleaned_data["marks"].isnull().any())
+
+        # Check whether the cleaning log exists
+        log_file = PROJECT_FOLDER / "reports" / "cleaning_log.json"
+        self.assertTrue(log_file.exists())
+
+        # Read the cleaning log
+        with open(log_file, "r", encoding="utf-8") as file:
+            cleaning_log = json.load(file)
+
+        # Check that the log contains the expected information
+        self.assertIn("missing_ages_filled", cleaning_log)
+        self.assertIn("missing_marks_filled", cleaning_log)
+
+
+if __name__ == "__main__":
+    unittest.main()
