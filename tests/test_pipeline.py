@@ -2,8 +2,11 @@ import json
 import subprocess
 import sys
 import unittest
+import io
+import runpy
+from contextlib import redirect_stdout
+from unittest.mock import patch
 from pathlib import Path
-
 
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
 
@@ -53,6 +56,22 @@ class TestPipeline(unittest.TestCase):
 
             self.assertIsInstance(report, dict)
 
+    def test_profiling_error_handling(self):
+        # Capture the output from main.py
+        output = io.StringIO()
 
+        # Simulate a profiling failure
+        with patch(
+                "subprocess.run",
+                side_effect=subprocess.CalledProcessError(1, "profiling")
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(str(PROJECT_FOLDER / "main.py"))
+
+        # Check whether the error was handled
+        self.assertEqual(error.exception.code, 1)
+        self.assertIn("Dataset profiling failed.", output.getvalue())
+        self.assertIn("Exit code: 1", output.getvalue())
 if __name__ == "__main__":
     unittest.main()

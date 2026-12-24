@@ -48,6 +48,18 @@ class TestProfiling(unittest.TestCase):
 
         # Check whether the report contains column names
         self.assertIn("column_names", report)
+        # Check total missing values
+        self.assertEqual(report["total_missing_values"], 2)
+
+        # Check potential duplicate student records
+        self.assertEqual(report["potential_duplicates"], 1)
+
+        # Check actual duplicate rows
+        self.assertEqual(report["total_duplicate_rows"], 0)
+
+        # Check duplicate status
+        self.assertEqual(report["duplicate_status"], "NO DUPLICATES")
+
 
 
 if __name__ == "__main__":

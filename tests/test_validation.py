@@ -52,6 +52,23 @@ class TestValidation(unittest.TestCase):
         self.assertIn("validation_health_grade", report)
         self.assertIn("validation_severity", report)
         self.assertIn("validation_recommendations", report)
+        # Check overall validation status
+        self.assertEqual(report["validation_status"], "FAILED")
+
+        # Check age and marks validation
+        self.assertEqual(report["age_range_validation"]["status"], "PASSED")
+        self.assertEqual(report["marks_range_validation"]["status"], "PASSED")
+
+        # Check invalid records
+        self.assertEqual(report["date_validation"]["invalid_records"], 2)
+        self.assertEqual(report["email_validation"]["invalid_records"], 1)
+        self.assertEqual(report["phone_validation"]["invalid_records"], 1)
+        self.assertEqual(report["pincode_validation"]["invalid_records"], 1)
+        self.assertEqual(report["address_validation"]["invalid_records"], 1)
+        self.assertEqual(report["name_validation"]["invalid_records"], 1)
+
+        # Check duplicate student records
+        self.assertEqual(report["duplicate_records"], 1)
 
 
 if __name__ == "__main__":
