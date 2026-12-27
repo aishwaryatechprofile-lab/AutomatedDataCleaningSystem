@@ -1,3 +1,4 @@
+
 import json
 import subprocess
 import sys
@@ -8,6 +9,8 @@ from contextlib import redirect_stdout
 from unittest.mock import patch
 from pathlib import Path
 
+
+# Find the main project folder
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
 
 
@@ -57,13 +60,14 @@ class TestPipeline(unittest.TestCase):
             self.assertIsInstance(report, dict)
 
     def test_profiling_error_handling(self):
+
         # Capture the output from main.py
         output = io.StringIO()
 
         # Simulate a profiling failure
         with patch(
-                "subprocess.run",
-                side_effect=subprocess.CalledProcessError(1, "profiling")
+            "subprocess.run",
+            side_effect=subprocess.CalledProcessError(1, "profiling")
         ):
             with redirect_stdout(output):
                 with self.assertRaises(SystemExit) as error:
@@ -73,5 +77,52 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(error.exception.code, 1)
         self.assertIn("Dataset profiling failed.", output.getvalue())
         self.assertIn("Exit code: 1", output.getvalue())
+
+    def test_cleaning_error_handling(self):
+
+        # Capture the output from main.py
+        output = io.StringIO()
+
+        # Allow profiling, but simulate cleaning failure
+        with patch(
+            "subprocess.run",
+            side_effect=[
+                None,
+                subprocess.CalledProcessError(1, "cleaning")
+            ]
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(str(PROJECT_FOLDER / "main.py"))
+
+        # Check whether the cleaning error was handled
+        self.assertEqual(error.exception.code, 1)
+        self.assertIn("Data cleaning failed.", output.getvalue())
+        self.assertIn("Exit code: 1", output.getvalue())
+
+    def test_validation_error_handling(self):
+
+        # Capture the output from main.py
+        output = io.StringIO()
+
+        # Allow profiling and cleaning, but simulate validation failure
+        with patch(
+            "subprocess.run",
+            side_effect=[
+                None,
+                None,
+                subprocess.CalledProcessError(1, "validation")
+            ]
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(str(PROJECT_FOLDER / "main.py"))
+
+        # Check whether the validation error was handled
+        self.assertEqual(error.exception.code, 1)
+        self.assertIn("Data validation failed.", output.getvalue())
+        self.assertIn("Exit code: 1", output.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
