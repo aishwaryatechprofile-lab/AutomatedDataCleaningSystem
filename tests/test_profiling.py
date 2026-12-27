@@ -48,6 +48,22 @@ class TestProfiling(unittest.TestCase):
 
         # Check whether the report contains column names
         self.assertIn("column_names", report)
+        # Check data type validation
+        self.assertTrue(
+            report["data_type_validation"]["student_id"]["is_valid"]
+        )
+        self.assertTrue(
+            report["data_type_validation"]["name"]["is_valid"]
+        )
+        self.assertFalse(
+            report["data_type_validation"]["age"]["is_valid"]
+        )
+        self.assertTrue(
+            report["data_type_validation"]["course"]["is_valid"]
+        )
+        self.assertTrue(
+            report["data_type_validation"]["marks"]["is_valid"]
+        )
         # Check total missing values
         self.assertEqual(report["total_missing_values"], 2)
 
