@@ -1,10 +1,14 @@
-
+import io
 import json
+import runpy
 import subprocess
 import sys
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
+import pandas as pd
 
 # Find the main project folder
 PROJECT_FOLDER = Path(__file__).resolve().parent.parent
@@ -77,6 +81,38 @@ class TestProfiling(unittest.TestCase):
         self.assertEqual(report["duplicate_status"], "NO DUPLICATES")
 
 
+    def test_missing_required_columns(self):
 
+        # Create a test dataset with missing columns
+        test_data = pd.DataFrame({
+            "student_id": [101],
+            "name": ["Asha"]
+        })
+
+        output = io.StringIO()
+
+        # Replace the real CSV data with our test dataset
+        with patch(
+            "pandas.read_csv",
+            return_value=test_data
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(
+                        str(PROJECT_FOLDER / "src" / "profiling.py")
+                    )
+
+        # Check whether the program stopped with exit code 1
+        self.assertEqual(error.exception.code, 1)
+
+        # Check the error messages
+        self.assertIn(
+            "Error: Required columns are missing.",
+            output.getvalue()
+        )
+        self.assertIn(
+            "Missing columns:",
+            output.getvalue()
+        )
 if __name__ == "__main__":
     unittest.main()
