@@ -6,6 +6,7 @@ import sys
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pandas as pd
@@ -112,6 +113,43 @@ class TestProfiling(unittest.TestCase):
         )
         self.assertIn(
             "Missing columns:",
+            output.getvalue()
+        )
+    def test_empty_dataset_file(self):
+
+        output = io.StringIO()
+
+        # Keep the original Path.stat method
+        original_stat = Path.stat
+
+        # Simulate an empty sample CSV file
+        def fake_stat(path, *args, **kwargs):
+            sample_file = PROJECT_FOLDER / "data" / "sample_data.csv"
+
+            if path == sample_file:
+                return SimpleNamespace(st_size=0)
+
+            return original_stat(path, *args, **kwargs)
+
+        # Run profiling with the sample file size set to zero
+        with patch.object(
+            Path,
+            "stat",
+            autospec=True,
+            side_effect=fake_stat
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(
+                        str(PROJECT_FOLDER / "src" / "profiling.py")
+                    )
+
+        # Check whether the program stopped with exit code 1
+        self.assertEqual(error.exception.code, 1)
+
+        # Check the empty file error message
+        self.assertIn(
+            "Error: Sample dataset file is empty.",
             output.getvalue()
         )
 if __name__ == "__main__":
