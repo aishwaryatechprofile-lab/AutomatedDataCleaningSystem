@@ -152,5 +152,42 @@ class TestProfiling(unittest.TestCase):
             "Error: Sample dataset file is empty.",
             output.getvalue()
         )
+    def test_empty_dataset_records(self):
+
+        # Create a dataset with column names but no records
+        test_data = pd.DataFrame(columns=[
+            "student_id",
+            "name",
+            "age",
+            "course",
+            "marks",
+            "admission_date",
+            "email",
+            "phone",
+            "pincode",
+            "address"
+        ])
+
+        output = io.StringIO()
+
+        # Replace the real CSV data with our empty dataset
+        with patch(
+            "pandas.read_csv",
+            return_value=test_data
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(
+                        str(PROJECT_FOLDER / "src" / "profiling.py")
+                    )
+
+        # Check whether the program stopped with exit code 1
+        self.assertEqual(error.exception.code, 1)
+
+        # Check the empty dataset error message
+        self.assertIn(
+            "Error: Sample dataset contains no records.",
+            output.getvalue()
+        )
 if __name__ == "__main__":
     unittest.main()
