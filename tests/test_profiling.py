@@ -189,5 +189,46 @@ class TestProfiling(unittest.TestCase):
             "Error: Sample dataset contains no records.",
             output.getvalue()
         )
+    def test_missing_dataset_file(self):
+
+        output = io.StringIO()
+
+        # Keep the original Path.exists method
+        original_exists = Path.exists
+
+        # Simulate the sample CSV file not existing
+        def fake_exists(path, *args, **kwargs):
+            sample_file = PROJECT_FOLDER / "data" / "sample_data.csv"
+
+            if path == sample_file:
+                return False
+
+            return original_exists(path, *args, **kwargs)
+
+        with patch.object(
+            Path,
+            "exists",
+            autospec=True,
+            side_effect=fake_exists
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(
+                        str(PROJECT_FOLDER / "src" / "profiling.py")
+                    )
+
+        # Check whether the program stopped with exit code 1
+        self.assertEqual(error.exception.code, 1)
+
+        # Check the missing dataset error message
+        self.assertIn(
+            "Error: Sample dataset file not found.",
+            output.getvalue()
+        )
+
+        self.assertIn(
+            "Expected location:",
+            output.getvalue()
+        )
 if __name__ == "__main__":
     unittest.main()
