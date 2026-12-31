@@ -20,7 +20,12 @@ if file_path.stat().st_size == 0:
     raise SystemExit(1)
 
 # Read the CSV file
-data = pd.read_csv(file_path)
+try:
+    data = pd.read_csv(file_path)
+
+except pd.errors.ParserError:
+    print("Error: Sample dataset has an invalid CSV format.")
+    raise SystemExit(1)
 # Check whether the dataset contains any records
 if data.empty:
     print("Error: Sample dataset contains no records.")

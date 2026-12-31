@@ -230,5 +230,28 @@ class TestProfiling(unittest.TestCase):
             "Expected location:",
             output.getvalue()
         )
+    def test_invalid_csv_format(self):
+
+        output = io.StringIO()
+
+        # Simulate an invalid CSV format
+        with patch(
+            "pandas.read_csv",
+            side_effect=pd.errors.ParserError("Invalid CSV format")
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(
+                        str(PROJECT_FOLDER / "src" / "profiling.py")
+                    )
+
+        # Check whether the program stopped with exit code 1
+        self.assertEqual(error.exception.code, 1)
+
+        # Check the CSV format error message
+        self.assertIn(
+            "Error: Sample dataset has an invalid CSV format.",
+            output.getvalue()
+        )
 if __name__ == "__main__":
     unittest.main()
