@@ -22,7 +22,9 @@ if file_path.stat().st_size == 0:
 # Read the CSV file
 try:
     data = pd.read_csv(file_path)
-
+except pd.errors.EmptyDataError:
+    print("Error: Sample dataset has no column headers.")
+    raise SystemExit(1)
 except pd.errors.ParserError:
     print("Error: Sample dataset has an invalid CSV format.")
     raise SystemExit(1)

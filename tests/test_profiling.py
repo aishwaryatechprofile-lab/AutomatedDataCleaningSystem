@@ -253,5 +253,29 @@ class TestProfiling(unittest.TestCase):
             "Error: Sample dataset has an invalid CSV format.",
             output.getvalue()
         )
+    def test_empty_csv_no_headers(self):
+
+        output = io.StringIO()
+
+        # Simulate a CSV file with no column headers
+        with patch(
+            "pandas.read_csv",
+            side_effect=pd.errors.EmptyDataError("No columns to parse")
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(
+                        str(PROJECT_FOLDER / "src" / "profiling.py")
+                    )
+
+        # Check whether the program stopped with exit code 1
+        self.assertEqual(error.exception.code, 1)
+
+        # Check the empty CSV error message
+        self.assertIn(
+            "Error: Sample dataset has no column headers.",
+            output.getvalue()
+        )
+
 if __name__ == "__main__":
     unittest.main()
