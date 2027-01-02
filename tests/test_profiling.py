@@ -276,6 +276,36 @@ class TestProfiling(unittest.TestCase):
             "Error: Sample dataset has no column headers.",
             output.getvalue()
         )
+    def test_invalid_text_encoding(self):
 
+        output = io.StringIO()
+
+        # Simulate a CSV file with invalid text encoding
+        encoding_error = UnicodeDecodeError(
+            "utf-8",
+            b"\xff",
+            0,
+            1,
+            "invalid start byte"
+        )
+
+        with patch(
+            "pandas.read_csv",
+            side_effect=encoding_error
+        ):
+            with redirect_stdout(output):
+                with self.assertRaises(SystemExit) as error:
+                    runpy.run_path(
+                        str(PROJECT_FOLDER / "src" / "profiling.py")
+                    )
+
+        # Check whether the program stopped with exit code 1
+        self.assertEqual(error.exception.code, 1)
+
+        # Check the invalid encoding error message
+        self.assertIn(
+            "Error: Sample dataset has an invalid text encoding.",
+            output.getvalue()
+        )
 if __name__ == "__main__":
     unittest.main()
